@@ -1,0 +1,34 @@
+JARVIS / ULTRON – iPhone Edition (ohne PC, ohne OpenAI)
+
+Diese ZIP enthält eine installierbare PWA und ein separates Backend.
+Die KI läuft über Google Gemini. Internet, Gemini-API-Schlüssel und ein veröffentlichtes HTTPS-Backend sind erforderlich. Die Oberfläche selbst kann offline angezeigt werden, KI-Antworten nicht.
+
+1) Gemini-Schlüssel erstellen
+Öffne https://aistudio.google.com/app/apikey und erstelle einen API-Schlüssel. Halte ihn geheim. Google bietet je nach Modell/Region eine begrenzte kostenlose Stufe; aktuelle Preise, Limits und Datenschutz: https://ai.google.dev/gemini-api/docs/pricing
+
+2) Backend bereitstellen
+Das Backend liegt in worker/worker.js und ist für Cloudflare Workers vorbereitet.
+- Cloudflare-Konto unter https://dash.cloudflare.com erstellen.
+- Workers & Pages > neuen Worker erstellen.
+- Inhalt von worker/worker.js in den Editor kopieren und veröffentlichen.
+- Unter Worker Settings / Variables and Secrets ein SECRET namens GEMINI_API_KEY anlegen und den Gemini-Schlüssel dort speichern.
+- Worker-URL kopieren (HTTPS-Adresse, z.B. https://dein-worker.dein-konto.workers.dev).
+Cloudflare-Menüs und Tariflimits können sich ändern. Der API-Schlüssel darf nicht in der iPhone-App stehen.
+
+3) iPhone-PWA veröffentlichen
+- Dateien aus dem ZIP in ein GitHub-Repository hochladen.
+- GitHub: Settings > Pages > Deploy from a branch > main / root.
+- Die erzeugte HTTPS-Adresse in Safari auf dem iPhone öffnen.
+- Teilen > Zum Home-Bildschirm.
+
+4) Verbinden
+- JARVIS auf dem iPhone öffnen.
+- Einstellungen antippen.
+- Worker-HTTPS-Adresse eintragen und speichern.
+- Testfrage stellen.
+
+Enthalten: JARVIS/ULTRON-Umschaltung, Chat, Spracheingabe soweit Safari Web Speech unterstützt, Sprachausgabe, installierbare PWA-Oberfläche.
+
+Grenzen: kein PC nötig; Internet nötig. iOS erlaubt keine uneingeschränkte Steuerung anderer Apps. Mikrofon/Sprache funktionieren am besten bei geöffneter App und mit Berechtigung. Kein permanentes Mithören im Hintergrund. Dies ist eine PWA, keine native App-Store-App.
+
+Sicherheitshinweis: Das Beispiel-Backend hat noch keinen persönlichen Login/Rate-Limit. Veröffentliche es nicht ungeschützt für fremde Nutzung; ergänze vor dem Teilen eine Zugangskontrolle.
